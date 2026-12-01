@@ -1,0 +1,15 @@
+# Calibration data for robot_arm.py
+# Format: servo, commanded_angle, error
+#   error = (angle the servo ACTUALLY points to) - (angle you commanded)
+# Measure with a protractor at each angle and replace "?" with your numbers.
+# Lines with "?" are ignored, so the arm still runs before you finish.
+shoulder, 0, ?
+shoulder, 45, ?
+shoulder, 90, ?
+shoulder, 135, ?
+shoulder, 180, ?
+elbow, 0, ?
+elbow, 45, ?
+elbow, 90, ?
+elbow, 135, ?
+elbow, 180, ?
