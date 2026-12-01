@@ -1,0 +1,47 @@
+# SED1115 Brachiograph – Etch-a-Sketch Plotter
+
+A Raspberry Pi Pico drives a brachiograph pen plotter. The X/Y knobs move the pen across the paper and the button raises and lowers the pen.
+
+## Files
+| File | What it does | Author | Tester |
+|---|---|---|---|
+| `plotter_main.py` | **Main program**: knobs → (x, y) → arm, button → pen | | |
+| `inverse_kinematics.py` | (x, y) in mm → shoulder/elbow servo angles | | |
+| `robot_arm.py` | Calibration table and compensated servo moves | | |
+| `servo_translator.py` | Angle → PWM duty value | | |
+| `calibration_data_X.txt` | Measured servo errors (fill in on the jig) | | |
+| `servo_main.py` | Early test only (knob → servo directly), not the final program | | |
+| `tests/` | Unit tests plus a fake `machine` module for running them on a PC | | |
+
+## Hardware
+| Part | Pin |
+|---|---|
+| Shoulder servo | GP14 |
+| Elbow servo | GP15 |
+| Pen servo | GP16 |
+| X knob | ADC0 (GP26) |
+| Y knob | ADC1 (GP27) |
+| Pen button | GP22 (pull-up) |
+
+## How to run
+1. In Thonny, upload `plotter_main.py`, `inverse_kinematics.py`, `robot_arm.py`, `servo_translator.py` and `calibration_data_X.txt` to the Pico. Don't upload `tests/`.
+2. Run `plotter_main.py`. To have it start on power-up, save a copy on the Pico as `main.py`.
+3. No extra libraries are needed.
+
+## Calibration
+1. Run `robot_arm.py` alone. It moves the arm to (100, 100). If the pen lands in the wrong place, adjust `SHOULDER_OFFSET` and `ELBOW_OFFSET` in `inverse_kinematics.py`.
+2. Measure each servo at 0/45/90/135/180° and fill in `calibration_data_X.txt` (error = actual − commanded).
+3. If a knob moves the pen the wrong way, use `65535 - raw` for that knob in `plotter_main.py`.
+
+## Unit tests
+From this folder on a PC, run:
+
+```
+python -m unittest discover tests -v
+```
+
+## Re-used software
+- MicroPython `machine`, `time` and `math` (MIT licence)
+- Python `unittest` (PSF licence)
+
+All other code was written by the team.
