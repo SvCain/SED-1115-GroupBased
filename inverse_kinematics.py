@@ -1,18 +1,25 @@
 """
-inverse_kinematics.py - Converts a pen position (x, y) into shoulder and elbow servo angles.
+inverse_kinematics.py - Converts X/Y positions into servo angles.
 
-SED1115 Group Project - Brachiograph "Etch-a-Sketch" plotter
-Author: <name>        Tester: <name>
+SED1115 Group Project - Brachiograph Etch-a-Sketch plotter
 
-Geometry from the project definition diagram (all in mm):
-    shoulder pivot A = (-50, 139.5), upper arm La = 155, forearm Lb = 155
+Initial implementation: Ariv Batish (GitHub commit)
+Mathematical corrections: Elliot Frith
+Tester: Elliot Frith (testing pending)
 
-Angles (match the diagram, where C = (139.4, 73) gives alpha = 120.3, beta = 99.3):
-    alpha - upper arm angle, measured counter-clockwise from straight DOWN
-    beta  - elbow bend = 180 - (interior angle between the two arm links)
+Geometry from Lab 8 (in mm):
+    Shoulder pivot A = (-50, 139.5)
+    Upper arm length = 155
+    Forearm length = 155
 
-Servo angle = arm angle + OFFSET. The offsets depend on how the servo horns are
-mounted on YOUR jig - adjust SHOULDER_OFFSET / ELBOW_OFFSET while calibrating.
+Alpha: shoulder angle measured from straight down.
+Beta: elbow bend angle.
+
+Nominal servo equations from Lab 8:
+    Shoulder = alpha - 75 degrees
+    Elbow = 150 degrees - beta
+
+Servo offsets may require adjustment after physical calibration.
 """
 
 import math
@@ -20,8 +27,8 @@ import math
 UPPER_ARM_LEN = 155.0
 FOREARM_LEN = 155.0
 
-SHOULDER_OFFSET = -60.0   # CHECK on the jig
-ELBOW_OFFSET = 0.0        # CHECK on the jig
+SHOULDER_OFFSET = -75.0   # CHECK on the jig
+ELBOW_OFFSET = 150.0        # CHECK on the jig
 
 
 def arm_angles(Ax, Ay, Cx, Cy, La=UPPER_ARM_LEN, Lb=FOREARM_LEN):
@@ -31,6 +38,12 @@ def arm_angles(Ax, Ay, Cx, Cy, La=UPPER_ARM_LEN, Lb=FOREARM_LEN):
     Returns: (alpha, beta) in degrees
     Raises : ValueError if the target is out of reach
     """
+    if not all(math.isfinite(v) for v in (Ax, Ay, Cx, Cy, La, Lb)):
+        raise ValueError("Inputs must be finite numbers")
+
+    if La <= 0 or Lb <= 0:
+        raise ValueError("Arm lengths must be positive")
+
     dx = Cx - Ax
     dy = Cy - Ay
     d = math.sqrt(dx * dx + dy * dy)
@@ -67,7 +80,7 @@ def inverse_kinematics(Ax, Ay, Cx, Cy):
     """
     alpha, beta = arm_angles(Ax, Ay, Cx, Cy)
     shoulder = alpha + SHOULDER_OFFSET
-    elbow = beta + ELBOW_OFFSET
+    elbow = ELBOW_OFFSET - beta
     if not (0 <= shoulder <= 180 and 0 <= elbow <= 180):
         raise ValueError("point ({:.1f}, {:.1f}) needs servo angles outside 0-180".format(Cx, Cy))
     return shoulder, elbow
