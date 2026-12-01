@@ -11,7 +11,6 @@ def create_servo(pin_number: int) -> PWM:
 
     Input: GPIO pin number.
     Output: Initialized PWM servo object.
-    Responsible: [Member]
     """
     pass
 
@@ -24,7 +23,6 @@ def set_servo_angle(servo: PWM, angle: int) -> None:
 
     Inputs: Servo PWM object, desired angle.
     Output: None. Updates servo position.
-    Responsible: [Member]
     """
     pass
 
@@ -37,7 +35,6 @@ def potentiometer_angle(potentiometer: ADC) -> int:
 
     Input: Potentiometer ADC object.
     Output: Calculated servo angle.
-    Responsible: [Member]
     """
     pass
 
@@ -50,7 +47,6 @@ def translate(angle: int) -> int:
 
     Input: Desired servo angle.
     Output: PWM duty cycle value.
-    Responsible: [Member]
     """
     pass
 
@@ -63,7 +59,6 @@ def setup_hardware() -> dict:
 
     Input: None. Uses predefined GPIO pin assignments.
     Output: Dictionary containing initialized hardware objects.
-    Responsible: [Member]
     """
     pass
 
@@ -76,7 +71,6 @@ def read_controls(hardware: dict) -> dict:
 
     Input: Dictionary containing hardware objects.
     Output: Dictionary containing raw control input values.
-    Responsible: [Member]
     """
     pass
 
@@ -89,7 +83,6 @@ def convert_inputs_to_xy(inputs: dict) -> tuple:
 
     Input: Dictionary containing raw control inputs.
     Output: Tuple containing X and Y coordinates.
-    Responsible: [Member]
     """
     pass
 
@@ -103,7 +96,6 @@ def keep_xy_in_drawing_area(x: float, y: float) -> tuple:
 
     Inputs: X and Y coordinates.
     Output: Tuple containing valid X and Y coordinates.
-    Responsible: [Member]
     """
     pass
 
@@ -116,7 +108,6 @@ def calculate_arm_angles(x: float, y: float) -> tuple:
 
     Inputs: X and Y coordinates.
     Output: Tuple containing shoulder and elbow angles.
-    Responsible: [Member]
     """
     pass
 
@@ -131,7 +122,6 @@ def check_servo_limits(shoulder_angle: float,
 
     Inputs: Shoulder angle, elbow angle.
     Output: Tuple containing valid shoulder and elbow angles.
-    Responsible: [Member]
     """
     pass
 
@@ -146,7 +136,6 @@ def update_pen(pen_servo: PWM, pen_button_state: int,
 
     Inputs: Pen servo, button state, current pen position.
     Output: Updated pen position (Boolean).
-    Responsible: [Member]
     """
     pass
 
@@ -160,7 +149,6 @@ def move_arm(hardware: dict, shoulder_angle: float,
 
     Inputs: Hardware dictionary, shoulder angle, elbow angle.
     Output: None. Updates arm servo positions.
-    Responsible: [Member]
     """
     pass
 
@@ -185,7 +173,5 @@ def main() -> None:
         check_servo_limits()
         move_arm()
         update_pen()
-
-    Responsible: [Member]
     """
     pass
